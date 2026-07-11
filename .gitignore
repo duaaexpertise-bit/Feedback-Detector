@@ -1,0 +1,30 @@
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+**/dist/
+
+# Local environment files
+.env
+.env.*
+
+# pnpm lockfile from npm installs
+package-lock.json
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated archives
+artifacts.zip
+lib.zip
+scripts.zip
+attached_assets.zip
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*

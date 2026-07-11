@@ -9,13 +9,13 @@ AI-powered client sentiment analyzer that classifies incoming emails as Positive
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- Required env: `OPENAI_API_KEY` — OpenAI API key for sentiment analysis and reply generation
+- Required env: `GEMINI_API_KEY` — Google Gemini API key for sentiment analysis and reply generation
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - Mobile: Expo (React Native) with expo-router
-- API: Express 5 + OpenAI SDK
+- API: Express 5 + Google Gemini SDK
 - DB: PostgreSQL + Drizzle ORM (not yet used — app is frontend-first with AsyncStorage)
 - Build: esbuild (CJS bundle)
 
@@ -35,7 +35,7 @@ AI-powered client sentiment analyzer that classifies incoming emails as Positive
 ## Architecture decisions
 
 - Frontend-first: All email data is seeded locally via AsyncStorage and AppContext for the first build. No email provider OAuth is wired (demo mode).
-- AI reply generation hits the Express backend (`/api/sentiment/reply`) which calls OpenAI gpt-5-nano, with a local fallback if the API is unavailable.
+- AI reply generation hits the Express backend (`/api/sentiment/reply`) which calls Google Gemini API, with a local fallback if the API is unavailable.
 - Sentiment is pre-computed on mock emails; real-time analysis endpoint (`/api/sentiment/analyze`) is ready for live email sync integration.
 - Tab bar uses NativeTabs (liquid glass) on iOS 26+, classic BlurView tabs on older devices.
 
@@ -57,7 +57,7 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-- The OpenAI API key must be set as `OPENAI_API_KEY` secret for AI reply generation to work in production.
+- The Google Gemini API key must be set as `GEMINI_API_KEY` environment variable for AI reply generation to work in production.
 - Expo workflow uses HMR — only restart when adding packages or hitting Metro errors.
 - Web preview has different safe area insets than native — always test on device via Expo Go for accurate layout.
 

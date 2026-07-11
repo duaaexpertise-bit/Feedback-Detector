@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "dist/index.mjs",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "dist/index.mjs"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "dist/index.mjs"
+    }
+  ],
+  "env": {
+    "DATABASE_URL": "@database_url",
+    "GEMINI_API_KEY": "@gemini_api_key",
+    "CORS_ORIGIN": "@cors_origin",
+    "JWT_SECRET": "@jwt_secret",
+    "JWT_EXPIRES_IN": "24h",
+    "LOG_LEVEL": "info",
+    "NODE_ENV": "production"
+  }
+}
